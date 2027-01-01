@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiszki ROL.04</title>
+<meta name="description" content="Fiszki do nauki na egzamin ROL.04: rośliny uprawne, trawy, chwasty i rasy zwierząt gospodarskich.">
+<meta name="theme-color" content="#1f4d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ROL.04">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f1e8,#0f1a12);--card:light-dark(#fff,#18261b);--ink:light-dark(#18201a,#eef2ea);
+  --mute:light-dark(#5d6a5f,#9fb0a2);--green:#1f4d2b;--good:#2e8b45;--bad:#c2410c;--wheat:#e3b23c;--line:light-dark(#ddd6c4,#2a3b2e)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
+header{background:var(--green);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header h1{margin:0;font-size:20px;line-height:1.1;flex:1}
+header button{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:10px;min-height:40px;padding:0 12px;font:inherit;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:16px}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
+.hidden{display:none!important}
+h2{font-size:18px;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-size:15px;display:flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.chip small{opacity:.75}
+.modes{display:grid;gap:8px}
+.mode{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:56px;font:inherit}
+.mode[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.mode b{display:block}.mode span{color:var(--mute);font-size:14px}
+.mode .n{font-size:22px;font-weight:700;color:var(--ink)}
+.start{width:100%;margin-top:20px;background:var(--wheat);color:#1b1b1b;border:0;border-radius:14px;min-height:56px;font:inherit;font-size:18px;font-weight:700}
+.start:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;min-height:44px;padding:0 4px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat .g b{color:var(--good)}.stat .r b{color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+/* study */
+#study{display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.cardbox{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.photo{background:#111;display:flex;justify-content:center;align-items:center;height:min(58vh,520px)}
+.cardbox.open .photo{height:min(36vh,340px)}
+.photo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.ask{padding:22px 16px;text-align:center}
+.ask .q{font-size:28px;font-weight:700;line-height:1.15}
+.ans{padding:14px 16px 18px}
+.ans h3{margin:0;font-size:24px;line-height:1.15}
+.ans .sub{color:var(--mute);font-style:italic;margin:2px 0 10px}
+.ans p{margin:6px 0}
+.cat{display:inline-block;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-bottom:8px;color:var(--mute)}
+.hint{color:var(--mute);font-size:14px;text-align:center;padding:12px}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));}
+.btns button{min-height:58px;border:0;border-radius:14px;font:inherit;font-size:18px;font-weight:700;color:#fff}
+.show{grid-column:1/-1;background:var(--green)}
+.no{background:var(--bad)}.yes{background:var(--good)}
+.mark{font-size:13px;border-radius:99px;padding:2px 10px;color:#fff}
+.mark.g{background:var(--good)}.mark.r{background:var(--bad)}.mark.n{background:var(--mute)}
+/* dialog */
+.dlg{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.dlg>div{background:var(--card);border-radius:16px;padding:20px;max-width:380px;width:100%}
+.dlg .row{justify-content:flex-end;margin-top:14px}
+.dlg button{min-height:44px;border-radius:10px;padding:0 16px;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.dlg .danger{background:var(--bad);color:#fff;border:0}
+.note{color:var(--mute);font-size:13px;margin-top:24px}
+@media (prefers-reduced-motion:no-preference){.cardbox{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fiszki ROL.04</h1>
+  <button id="menuBtn" class="hidden">Menu</button>
+</header>
+<main>
+  <p id="loading">Ładowanie kart…</p>
+
+  <section id="menu" class="hidden">
+    <div id="resume" class="hidden">
+      <button class="start" id="resumeBtn">Kontynuuj przerwaną naukę</button>
+    </div>
+
+    <h2>Twój postęp</h2>
+    <div class="bar" id="progBar"></div>
+    <div class="stat" id="stats"></div>
+
+    <h2>Kategorie</h2>
+    <div class="row" style="margin-bottom:8px">
+      <button class="link" id="allCats">zaznacz wszystkie</button>
+      <button class="link" id="noCats">odznacz wszystkie</button>
+    </div>
+    <div class="chips" id="cats"></div>
+
+    <h2>Co powtarzać</h2>
+    <div class="modes" id="modes"></div>
+
+    <h2>Kierunek</h2>
+    <div class="chips" id="dirs"></div>
+
+    <button class="start" id="startBtn">Start</button>
+
+    <p class="note">Postęp zapisuje się w tym telefonie, w tej przeglądarce. Po pierwszym otwarciu strona działa też bez internetu.
+      <br><button class="link" id="resetBtn">Wyzeruj postęp</button></p>
+  </section>
+
+  <section id="study" class="hidden">
+    <div class="top"><span id="counter"></span><span id="cardMark"></span></div>
+    <div class="bar" id="sessBar"></div>
+    <div id="cardArea"></div>
+    <div class="btns" id="btns"></div>
+  </section>
+
+  <section id="done" class="hidden">
+    <h2>Koniec rundy</h2>
+    <div class="stat" id="doneStats"></div>
+    <button class="start" id="againWrong">Powtórz błędne z tej rundy</button>
+    <button class="start" id="toMenu" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Wróć do menu</button>
+  </section>
+</main>
+
+<div class="dlg hidden" id="dlg"><div>
+  <p style="margin-top:0"><b>Wyzerować cały postęp?</b><br>Wszystkie karty znowu będą oznaczone jako nowe.</p>
+  <div class="row"><button id="dlgNo">Anuluj</button><button class="danger" id="dlgYes">Wyzeruj</button></div>
+</div></div>
+
+<script>
+{
+const KEY='rol04-progress-v1', SKEY='rol04-session-v1', PKEY='rol04-prefs-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+let CARDS=[], byId={}, CATS=[];
+let prog=load(KEY,{});          // id -> {g:count good, b:count bad, last:'g'|'b', t:timestamp}
+let prefs=load(PKEY,{cats:null,mode:'todo',dir:'photo'});
+let sess=null;                  // {queue:[ids], done:n, total:n, wrong:[ids], good:n, shown:false, dir}
+
+const MODES=[
+  {k:'todo',  t:'Do nauki',        d:'nowe + błędne (bez już opanowanych)'},
+  {k:'wrong', t:'Tylko błędne',    d:'karty, których ostatnio nie wiedziałeś'},
+  {k:'new',   t:'Tylko nowe',      d:'jeszcze nie oglądane'},
+  {k:'all',   t:'Wszystkie',       d:'cała talia losowo'}
+];
+const DIRS=[{k:'photo',t:'Zdjęcie → nazwa'},{k:'name',t:'Nazwa → zdjęcie'}];
+
+const state=id=>{const p=prog[id];return !p?'n':p.last};
+const inCats=c=>prefs.cats.includes(c.cat);
+const pick=mode=>CARDS.filter(inCats).filter(c=>{
+  const s=state(c.id);
+  return mode==='all'||(mode==='todo'&&s!=='g')||(mode==='wrong'&&s==='b')||(mode==='new'&&s==='n');
+});
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function show(view){
+  for(const v of ['menu','study','done'])$(v).classList.toggle('hidden',v!==view);
+  $('menuBtn').classList.toggle('hidden',view==='menu');
+  window.scrollTo(0,0);
+}
+
+function bar(el,g,b,n){
+  const t=g+b+n||1;
+  el.innerHTML=`<i style="width:${g/t*100}%;background:var(--good)"></i><i style="width:${b/t*100}%;background:var(--bad)"></i>`;
+}
+
+function renderMenu(){
+  let g=0,b=0,n=0;
+  for(const c of CARDS){const s=state(c.id);s==='g'?g++:s==='b'?b++:n++}
+  bar($('progBar'),g,b,n);
+  $('stats').innerHTML=`<div class="g"><b>${g}</b>umiem</div><div class="r"><b>${b}</b>do powtórki</div><div><b>${n}</b>nowe</div>`;
+
+  $('cats').innerHTML=CATS.map(c=>{
+    const all=CARDS.filter(x=>x.cat===c), ok=all.filter(x=>state(x.id)==='g').length;
+    return `<button class="chip" data-cat="${esc(c)}" aria-pressed="${prefs.cats.includes(c)}">${esc(c)} <small>${ok}/${all.length}</small></button>`;
+  }).join('');
+
+  $('modes').innerHTML=MODES.map(m=>`<button class="mode" data-mode="${m.k}" aria-pressed="${prefs.mode===m.k}">
+    <div><b>${m.t}</b><span>${m.d}</span></div><div class="n">${pick(m.k).length}</div></button>`).join('');
+
+  $('dirs').innerHTML=DIRS.map(d=>`<button class="chip" data-dir="${d.k}" aria-pressed="${prefs.dir===d.k}">${d.t}</button>`).join('');
+
+  const cnt=pick(prefs.mode).length;
+  $('startBtn').disabled=!cnt;
+  $('startBtn').textContent=cnt?`Start (${cnt} kart)`:'Brak kart w tym wyborze';
+  $('resume').classList.toggle('hidden',!(sess&&sess.queue.length));
+  save(PKEY,prefs);
+}
+
+function startSession(ids){
+  sess={queue:shuffle(ids.slice()),done:0,total:ids.length,wrong:[],good:0,shown:false,dir:prefs.dir};
+  save(SKEY,sess); show('study'); renderCard();
+}
+
+function answerHTML(c){
+  return `<div class="ans"><span class="cat">${esc(c.cat)}</span><h3>${esc(c.t)}</h3><div class="sub">${esc(c.s)}</div>
+    ${c.r.map(([l,t])=>`<p><b>${esc(l)}:</b> ${esc(t)}</p>`).join('')}</div>`;
+}
+const photoHTML=c=>`<div class="photo"><img src="${esc(c.img)}" alt=""></div>`;
+
+function renderCard(){
+  if(!sess.queue.length){finish();return}
+  const c=byId[sess.queue[0]];
+  $('counter').textContent=`Karta ${sess.done+1} z ${sess.done+sess.queue.length} · umiem ${sess.good}`;
+  const s=state(c.id);
+  $('cardMark').innerHTML=`<span class="mark ${s}">${s==='g'?'umiałeś':s==='b'?'do powtórki':'nowa'}</span>`;
+  bar($('sessBar'),sess.good,sess.done-sess.good,sess.queue.length);
+  let body;
+  if(sess.dir==='photo') body=photoHTML(c)+(sess.shown?answerHTML(c):`<div class="hint">Co to jest? Pomyśl i odkryj odpowiedź.</div>`);
+  else body=sess.shown?photoHTML(c)+answerHTML(c):`<div class="ask"><span class="cat">${esc(c.cat)}</span><div class="q">${esc(c.t)}</div><div class="sub" style="color:var(--mute);font-style:italic">${esc(c.s)}</div><div class="hint">Jak to wygląda? Przypomnij sobie cechy i odkryj.</div></div>`;
+  $('cardArea').innerHTML=`<div class="cardbox${sess.shown?' open':''}">${body}</div>`;
+  $('btns').innerHTML=sess.shown
+    ?`<button class="no" id="bNo">Nie wiedziałem</button><button class="yes" id="bYes">Wiedziałem</button>`
+    :`<button class="show" id="bShow">Pokaż odpowiedź</button>`;
+  // preload next image
+  const nx=byId[sess.queue[1]]; if(nx) new Image().src=nx.img;
+}
+
+function grade(ok){
+  const id=sess.queue.shift(), p=prog[id]||{g:0,b:0};
+  if(ok){p.g++;p.last='g';sess.good++;sess.done++}
+  else{
+    p.b++;p.last='b';
+    if(!sess.wrong.includes(id))sess.wrong.push(id);
+    // wraca za 3–5 kart w tej samej rundzie
+    const pos=Math.min(sess.queue.length,3+(Math.random()*3|0));
+    sess.queue.splice(pos,0,id);
+  }
+  p.t=Date.now(); prog[id]=p; save(KEY,prog);
+  sess.shown=false; save(SKEY,sess); renderCard();
+  if(document.activeElement)document.activeElement.blur();
+}
+
+function finish(){
+  const w=sess.wrong.length;
+  $('doneStats').innerHTML=`<div><b>${sess.total}</b>kart</div><div class="r"><b>${w}</b>z błędem</div><div class="g"><b>${sess.total-w}</b>od razu dobrze</div>`;
+  $('againWrong').classList.toggle('hidden',!w);
+  $('againWrong').dataset.ids=JSON.stringify(sess.wrong);
+  sess=null; localStorage.removeItem(SKEY); show('done');
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t)return;
+  if(t.dataset.cat){const c=t.dataset.cat;prefs.cats=prefs.cats.includes(c)?prefs.cats.filter(x=>x!==c):[...prefs.cats,c];renderMenu();}
+  else if(t.dataset.mode){prefs.mode=t.dataset.mode;renderMenu();}
+  else if(t.dataset.dir){prefs.dir=t.dataset.dir;renderMenu();}
+  else switch(t.id){
+    case 'allCats':prefs.cats=CATS.slice();renderMenu();break;
+    case 'noCats':prefs.cats=[];renderMenu();break;
+    case 'startBtn':startSession(pick(prefs.mode).map(c=>c.id));break;
+    case 'resumeBtn':show('study');renderCard();break;
+    case 'bShow':sess.shown=true;save(SKEY,sess);renderCard();break;
+    case 'bYes':grade(true);break;
+    case 'bNo':grade(false);break;
+    case 'menuBtn':case 'toMenu':renderMenu();show('menu');break;
+    case 'againWrong':startSession(JSON.parse(t.dataset.ids));break;
+    case 'resetBtn':$('dlg').classList.remove('hidden');break;
+    case 'dlgNo':$('dlg').classList.add('hidden');break;
+    case 'dlgYes':prog={};save(KEY,prog);sess=null;localStorage.removeItem(SKEY);$('dlg').classList.add('hidden');renderMenu();break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if($('study').classList.contains('hidden')||!sess)return;
+  if(!sess.shown&&(e.key===' '||e.key==='Enter')){e.preventDefault();sess.shown=true;renderCard();}
+  else if(sess.shown&&(e.key==='1'||e.key==='ArrowLeft'))grade(false);
+  else if(sess.shown&&(e.key==='2'||e.key==='ArrowRight'))grade(true);
+});
+
+fetch('cards.json').then(r=>r.json()).then(data=>{
+  CARDS=data; byId=Object.fromEntries(data.map(c=>[c.id,c]));
+  CATS=[...new Set(data.map(c=>c.cat))];
+  if(!Array.isArray(prefs.cats))prefs.cats=CATS.slice();
+  prefs.cats=prefs.cats.filter(c=>CATS.includes(c));
+  const s=load(SKEY,null);
+  if(s&&Array.isArray(s.queue))sess={...s,queue:s.queue.filter(id=>byId[id])};
+  $('loading').remove(); renderMenu(); show('menu');
+}).catch(()=>{$('loading').textContent='Nie udało się wczytać kart. Sprawdź połączenie i odśwież stronę.';});
+
+if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
