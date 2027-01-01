@@ -1,12 +1,12 @@
 // Cache offline: strona i dane – najpierw sieć (żeby łapać aktualizacje), zdjęcia – najpierw cache.
-const CACHE='rol04-v1';
+const CACHE='rol04-v2';
 const CORE=['./','index.html','cards.json','manifest.json','icon-180.png','icon-512.png'];
 
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(CACHE);
-    await c.addAll(CORE);
-    const cards=await (await fetch('cards.json')).json();
+    await c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})));
+    const cards=await (await fetch('cards.json',{cache:'reload'})).json();
     await c.addAll(cards.map(x=>x.img));
     self.skipWaiting();
   })());
