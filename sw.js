@@ -1,5 +1,5 @@
 // Cache offline: strona i dane – najpierw sieć (żeby łapać aktualizacje), zdjęcia – najpierw cache.
-const CACHE='rol04-v2';
+const CACHE='rol04-v3';
 const CORE=['./','index.html','cards.json','manifest.json','icon-180.png','icon-512.png'];
 
 self.addEventListener('install',e=>{

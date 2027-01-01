@@ -276,7 +276,7 @@ document.addEventListener('keydown',e=>{
   else if(sess.shown&&(e.key==='2'||e.key==='ArrowRight'))grade(true);
 });
 
-fetch('cards.json').then(r=>r.json()).then(data=>{
+fetch('cards.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
   CARDS=data; byId=Object.fromEntries(data.map(c=>[c.id,c]));
   CATS=[...new Set(data.map(c=>c.cat))];
   if(!Array.isArray(prefs.cats))prefs.cats=CATS.slice();
